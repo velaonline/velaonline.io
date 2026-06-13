@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELA — Modern Fashion</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --white: #FAFAF8;
+    --black: #111110;
+    --mid: #6B6B68;
+    --border: #E2E2DE;
+    --accent: #C8B99A;
+    --bg: #F5F5F2;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 64px;
+    background: rgba(250,250,248,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--black);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--mid);
+    font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--black); }
+  .nav-right { display: flex; align-items: center; gap: 24px; }
+  .nav-icon { cursor: pointer; color: var(--black); transition: opacity 0.2s; }
+  .nav-icon:hover { opacity: 0.5; }
+  .cart-badge {
+    font-size: 10px; letter-spacing: 0.05em;
+    background: var(--black); color: var(--white);
+    width: 18px; height: 18px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* HERO */
+  .hero {
+    margin-top: 64px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: calc(100vh - 64px);
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 72px;
+    background: var(--bg);
+  }
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--mid); margin-bottom: 24px;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 5vw, 80px);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 28px;
+  }
+  .hero-title em { font-style: italic; color: var(--mid); }
+  .hero-sub {
+    color: var(--mid); max-width: 380px; margin-bottom: 48px;
+    line-height: 1.7; font-size: 14px;
+  }
+  .hero-actions { display: flex; gap: 16px; align-items: center; }
+  .btn-primary {
+    background: var(--black); color: var(--white);
+    padding: 14px 32px; border: none; cursor: pointer;
+    font-family: 'Inter', sans-serif; font-size: 12px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    transition: background 0.2s; text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: #333; }
+  .btn-ghost {
+    background: transparent; color: var(--black);
+    padding: 14px 32px; border: 1px solid var(--border); cursor: pointer;
+    font-family: 'Inter', sans-serif; font-size: 12px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    transition: border-color 0.2s; text-decoration: none; display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--black); }
+  .hero-right {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #E8E4DC 0%, #D4CFC6 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-img-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 16px;
+  }
+  .hero-img-placeholder svg { opacity: 0.25; }
+  .hero-tag {
+    position: absolute; bottom: 40px; left: 40px;
+    background: var(--white); padding: 16px 20px;
+    border-left: 2px solid var(--accent);
+  }
+  .hero-tag-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid); }
+  .hero-tag-val { font-family: 'Cormorant Garamond', serif; font-size: 20px; margin-top: 2px; }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 14px 0; background: var(--white);
+  }
+  .marquee-track {
+    display: flex; gap: 0;
+    animation: marquee 28s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    display: inline-flex; align-items: center; gap: 20px;
+    padding: 0 40px;
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mid);
+  }
+  .marquee-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SECTION SHARED */
+  section { padding: 96px 48px; }
+  .section-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 56px; }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 3vw, 44px); font-weight: 300;
+  }
+  .section-link {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--mid); text-decoration: none; border-bottom: 1px solid var(--border);
+    padding-bottom: 2px; transition: color 0.2s, border-color 0.2s;
+  }
+  .section-link:hover { color: var(--black); border-color: var(--black); }
+
+  /* PRODUCTS */
+  .products-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+  }
+  .product-card { position: relative; cursor: pointer; }
+  .product-img {
+    aspect-ratio: 3/4;
+    background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; position: relative;
+  }
+  .product-img-inner {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.5s ease;
+  }
+  .product-card:hover .product-img-inner { transform: scale(1.03); }
+  .product-img svg { opacity: 0.2; }
+  .product-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: var(--white); padding: 12px 16px;
+    transform: translateY(100%); transition: transform 0.3s ease;
+    text-align: center;
+  }
+  .product-card:hover .product-overlay { transform: translateY(0); }
+  .overlay-btn {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    background: none; border: none; cursor: pointer; color: var(--black);
+  }
+  .product-info { padding: 16px 4px 24px; }
+  .product-name { font-size: 14px; margin-bottom: 4px; }
+  .product-meta { display: flex; justify-content: space-between; align-items: center; }
+  .product-price { font-family: 'Cormorant Garamond', serif; font-size: 16px; }
+  .product-colors { display: flex; gap: 6px; }
+  .color-dot {
+    width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--border);
+  }
+  .product-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--black); color: var(--white);
+    font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 8px;
+  }
+
+  /* CATEGORIES */
+  .categories { background: var(--bg); }
+  .categories-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .cat-card {
+    position: relative; aspect-ratio: 4/5; cursor: pointer;
+    overflow: hidden;
+    background: linear-gradient(160deg, #E2DDD8 0%, #CEC8BF 100%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 32px;
+    transition: transform 0.4s ease;
+  }
+  .cat-card:hover { transform: scale(0.99); }
+  .cat-card:nth-child(2) { background: linear-gradient(160deg, #D9D3CA 0%, #C5BEB4 100%); }
+  .cat-card:nth-child(3) { background: linear-gradient(160deg, #E6E2DC 0%, #D2CBBf 100%); }
+  .cat-num { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); margin-bottom: 8px; }
+  .cat-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 300; line-height: 1.1;
+  }
+  .cat-count { font-size: 12px; color: var(--mid); margin-top: 6px; }
+  .cat-arrow {
+    position: absolute; top: 28px; right: 28px;
+    font-size: 20px; color: var(--mid);
+    transform: rotate(-45deg);
+    transition: transform 0.3s;
+  }
+  .cat-card:hover .cat-arrow { transform: rotate(0deg); color: var(--black); }
+
+  /* FEATURES */
+  .features { border-top: 1px solid var(--border); }
+  .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .feature-item {
+    padding: 40px 32px; border-right: 1px solid var(--border);
+  }
+  .feature-item:last-child { border-right: none; }
+  .feature-icon { margin-bottom: 20px; color: var(--accent); }
+  .feature-title { font-size: 14px; margin-bottom: 8px; font-weight: 500; }
+  .feature-desc { color: var(--mid); font-size: 13px; line-height: 1.6; }
+
+  /* EDITORIAL */
+  .editorial {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0; min-height: 560px;
+  }
+  .editorial-img {
+    background: linear-gradient(135deg, #DDD8D0 0%, #C8C2B8 100%);
+    display: flex; align-items: center; justify-content: center;
+    min-height: 480px;
+  }
+  .editorial-content {
+    padding: 80px 72px; display: flex; flex-direction: column;
+    justify-content: center; background: var(--bg);
+  }
+  .editorial-eyebrow {
+    font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 20px;
+  }
+  .editorial-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 3.5vw, 52px); font-weight: 300;
+    line-height: 1.1; margin-bottom: 24px;
+  }
+  .editorial-body { color: var(--mid); line-height: 1.8; margin-bottom: 40px; max-width: 400px; }
+
+  /* NEWSLETTER */
+  .newsletter {
+    background: var(--black); color: var(--white);
+    text-align: center; padding: 80px 48px;
+  }
+  .newsletter-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 56px); font-weight: 300;
+    margin-bottom: 16px;
+  }
+  .newsletter-sub { color: #888; margin-bottom: 40px; font-size: 14px; }
+  .newsletter-form { display: flex; gap: 0; max-width: 480px; margin: 0 auto; }
+  .newsletter-input {
+    flex: 1; padding: 16px 20px; background: #1A1A18; border: 1px solid #333;
+    color: var(--white); font-family: 'Inter', sans-serif; font-size: 14px;
+    outline: none;
+  }
+  .newsletter-input::placeholder { color: #555; }
+  .newsletter-btn {
+    padding: 16px 28px; background: var(--accent); color: var(--black);
+    border: none; cursor: pointer; font-family: 'Inter', sans-serif;
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+    font-weight: 500; transition: opacity 0.2s; white-space: nowrap;
+  }
+  .newsletter-btn:hover { opacity: 0.85; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid #222; background: var(--black); color: #888;
+    padding: 64px 48px 40px;
+  }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 64px; }
+  .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--white); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 16px; }
+  .footer-desc { font-size: 13px; line-height: 1.7; max-width: 260px; }
+  .footer-heading { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--white); margin-bottom: 20px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-links a { color: #888; text-decoration: none; font-size: 13px; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--white); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #222; padding-top: 28px; font-size: 12px; }
+  .footer-payments { display: flex; gap: 8px; }
+  .pay-badge { background: #1A1A18; border: 1px solid #2A2A28; padding: 4px 10px; font-size: 10px; letter-spacing: 0.08em; color: #666; }
+
+  /* SCROLL ANIMATIONS */
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 320px; }
+    .hero-left { padding: 48px 24px; }
+    section { padding: 64px 24px; }
+    .categories-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .editorial { grid-template-columns: 1fr; }
+    .editorial-content { padding: 48px 24px; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    .newsletter-form { flex-direction: column; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; }
+    .fade-up { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Vela</a>
+  <ul class="nav-links">
+    <li><a href="#new">New In</a></li>
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#categories">Collections</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-icon">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    </div>
+    <div class="nav-icon" style="display:flex;align-items:center;gap:6px;">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <div class="cart-badge">2</div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="new">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Summer Collection 2026</p>
+    <h1 class="hero-title">Dress with<br><em>intention</em>,<br>live lightly.</h1>
+    <p class="hero-sub">Effortless pieces for the modern wardrobe. Thoughtfully designed, responsibly made.</p>
+    <div class="hero-actions">
+      <a href="#shop" class="btn-primary">Shop Now</a>
+      <a href="#categories" class="btn-ghost">Explore</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-placeholder">
+      <svg width="80" height="80" fill="none" stroke="#6B6B68" stroke-width="1" viewBox="0 0 24 24"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.57a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.57a2 2 0 0 0-1.34-2.23z"/></svg>
+    </div>
+    <div class="hero-tag">
+      <div class="hero-tag-label">New Arrivals</div>
+      <div class="hero-tag-val">48 pieces</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="marquee-dot"></span>Free shipping on orders over $75</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>New arrivals every Monday</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Easy 30-day returns</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Sustainable packaging</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Size-inclusive sizing XS–4X</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Free shipping on orders over $75</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>New arrivals every Monday</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Easy 30-day returns</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Sustainable packaging</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Size-inclusive sizing XS–4X</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="shop">
+  <div class="section-header fade-up">
+    <h2 class="section-title">New In</h2>
+    <a href="#" class="section-link">View all</a>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card fade-up">
+      <div class="product-img" style="background:#EAE6DF;">
+        <div class="product-badge">New</div>
+        <div class="product-img-inner">
+          <svg width="64" height="64" fill="none" stroke="#9C9894" stroke-width="0.8" viewBox="0 0 24 24"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.57a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.57a2 2 0 0 0-1.34-2.23z"/></svg>
+        </div>
+        <div class="product-overlay"><button class="overlay-btn">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Linen Wrap Dress</div>
+        <div class="product-meta">
+          <div class="product-price">$89</div>
+          <div class="product-colors">
+            <div class="color-dot" style="background:#D4C5B0;"></div>
+            <div class="color-dot" style="background:#8B7355;"></div>
+            <div class="color-dot" style="background:#3A3330;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img" style="background:#E2DDD7;">
+        <div class="product-img-inner">
+          <svg width="64" height="64" fill="none" stroke="#9C9894" stroke-width="0.8" viewBox="0 0 24 24"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.57a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.57a2 2 0 0 0-1.34-2.23z"/></svg>
+        </div>
+        <div class="product-overlay"><button class="overlay-btn">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Relaxed Linen Trousers</div>
+        <div class="product-meta">
+          <div class="product-price">$72</div>
+          <div class="product-colors">
+            <div class="color-dot" style="background:#C8C0B0;"></div>
+            <div class="color-dot" style="background:#E8E2DC;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img" style="background:#DDD8D0;">
+        <div class="product-badge" style="background:#C8B99A;color:#111;">Sale</div>
+        <div class="product-img-inner">
+          <svg width="64" height="64" fill="none" stroke="#9C9894" stroke-width="0.8" viewBox="0 0 24 24"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.57a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.57a2 2 0 0 0-1.34-2.23z"/></svg>
+        </div>
+        <div class="product-overlay"><button class="overlay-btn">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Oversized Cotton Tee</div>
+        <div class="product-meta">
+          <div class="product-price"><span style="text-decoration:line-through;color:#aaa;font-size:13px;margin-right:6px;">$48</span>$34</div>
+          <div class="product-colors">
+            <div class="color-dot" style="background:#F0EDE8;"></div>
+            <div class="color-dot" style="background:#B0A898;"></div>
+            <div class="color-dot" style="background:#7A7068;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img" style="background:#E8E3DC;">
+        <div class="product-img-inner">
+          <svg width="64" height="64" fill="none" stroke="#9C9894" stroke-width="0.8" viewBox="0 0 24 24"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.57a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.57a2 2 0 0 0-1.34-2.23z"/></svg>
+        </div>
+        <div class="product-overlay"><button class="overlay-btn">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Midi Slip Skirt</div>
+        <div class="product-meta">
+          <div class="product-price">$64</div>
+          <div class="product-colors">
+            <div class="color-dot" style="background:#D4C5A8;"></div>
+            <div class="color-dot" style="background:#2A2420;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="section-header fade-up">
+    <h2 class="section-title">Shop by Collection</h2>
+  </div>
+  <div class="categories-grid">
+    <div class="cat-card fade-up">
+      <span class="cat-arrow">↗</span>
+      <div class="cat-num">01</div>
+      <div class="cat-name">Summer<br>Essentials</div>
+      <div class="cat-count">34 pieces</div>
+    </div>
+    <div class="cat-card fade-up">
+      <span class="cat-arrow">↗</span>
+      <div class="cat-num">02</div>
+      <div class="cat-name">Evening &<br>Occasion</div>
+      <div class="cat-count">18 pieces</div>
+    </div>
+    <div class="cat-card fade-up">
+      <span class="cat-arrow">↗</span>
+      <div class="cat-num">03</div>
+      <div class="cat-name">Everyday<br>Basics</div>
+      <div class="cat-count">52 pieces</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" style="padding-top:0;padding-bottom:0;">
+  <div class="features-grid">
+    <div class="feature-item fade-up">
+      <div class="feature-icon">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+      <div class="feature-title">Free Shipping</div>
+      <div class="feature-desc">On all orders over $75. Delivered in 3–5 business days.</div>
+    </div>
+    <div class="feature-item fade-up">
+      <div class="feature-icon">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.41"/></svg>
+      </div>
+      <div class="feature-title">Easy Returns</div>
+      <div class="feature-desc">Not the right fit? Return within 30 days, no questions asked.</div>
+    </div>
+    <div class="feature-item fade-up">
+      <div class="feature-icon">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <div class="feature-title">Secure Checkout</div>
+      <div class="feature-desc">256-bit SSL encryption on every transaction.</div>
+    </div>
+    <div class="feature-item fade-up">
+      <div class="feature-icon">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <div class="feature-title">Styling Support</div>
+      <div class="feature-desc">Personal styling advice, available 7 days a week.</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDITORIAL -->
+<section style="padding:0;" class="editorial">
+  <div class="editorial-img">
+    <svg width="80" height="80" fill="none" stroke="#9C9894" stroke-width="0.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+  </div>
+  <div class="editorial-content">
+    <p class="editorial-eyebrow">The Vela Edit</p>
+    <h2 class="editorial-title">Fewer pieces.<br>More you.</h2>
+    <p class="editorial-body">We believe in a wardrobe built on quality over quantity. Each piece at Vela is chosen to work harder — to layer, transition, and endure across seasons and occasions.</p>
+    <a href="#" class="btn-primary">Read the story</a>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <h2 class="newsletter-title">First look, always.</h2>
+  <p class="newsletter-sub">New arrivals, exclusive offers, and style guides — straight to your inbox.</p>
+  <div class="newsletter-form">
+    <input type="email" class="newsletter-input" placeholder="Your email address">
+    <button class="newsletter-btn">Subscribe</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Vela</div>
+      <p class="footer-desc">Modern fashion for intentional living. Curated pieces, responsibly sourced, designed to last.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Shop</div>
+      <ul class="footer-links">
+        <li><a href="#">New In</a></li>
+        <li><a href="#">Dresses</a></li>
+        <li><a href="#">Tops</a></li>
+        <li><a href="#">Bottoms</a></li>
+        <li><a href="#">Sale</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Help</div>
+      <ul class="footer-links">
+        <li><a href="#">Shipping & Returns</a></li>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">About Vela</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Vela. All rights reserved.</span>
+    <div class="footer-payments">
+      <span class="pay-badge">Visa</span>
+      <span class="pay-badge">Mastercard</span>
+      <span class="pay-badge">PayPal</span>
+      <span class="pay-badge">Apple Pay</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Newsletter form
+  document.querySelector('.newsletter-btn').addEventListener('click', () => {
+    const input = document.querySelector('.newsletter-input');
+    if (input.value.includes('@')) {
+      input.value = '';
+      input.placeholder = 'You\'re in! Welcome to Vela.';
+      setTimeout(() => { input.placeholder = 'Your email address'; }, 3000);
+    }
+  });
+</script>
+
+</body>
+</html>
